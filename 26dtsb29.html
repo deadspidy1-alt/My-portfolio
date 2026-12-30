@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name | Portfolio</title>
+  <style>
+    /* CSS: how the page looks. Change these colours to make it yours. */
+    :root { --bg: #f2f8f5; --text: #12302a; --accent: #0b6b57; --line: #bfd9d0; color-scheme: light; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0f231f; --text: #e2f2ec; --accent: #6fd3b6; --line: #2b4a42; color-scheme: dark; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 17px/1.6 Avenir Next, system-ui, sans-serif;
+    }
+    nav, header, section, footer { max-width: 720px; margin: auto; padding: 24px 20px; }
+    header { text-align: center; }
+    nav { justify-content: center; display: flex; gap: 20px; flex-wrap: wrap; }
+    a { color: var(--accent); }
+    header { padding-top: 64px; padding-bottom: 64px; }
+    h1 { font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: 1.1; margin: 0 0 12px; }
+    section { border-top: 1px solid var(--line); }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+    .skills li { border: 2px solid var(--accent); border-radius: 4px; padding: 4px 14px; }
+    label { display: block; margin-top: 12px; }
+    input, textarea {
+      width: 100%; padding: 10px; font: inherit; color: inherit;
+      background: transparent; border: 1px solid var(--line); border-radius: 4px;
+    }
+    button {
+      margin-top: 16px; padding: 10px 24px; font: inherit; cursor: pointer;
+      background: var(--accent); color: var(--bg); border: 0; border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HTML: what is on the page -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header>
+    <h1>Hello, I'm Aditya</h1>
+    <p>BSc Data Science student, curious about data and how websites work.</p>
+  </header>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>I'm studying BSc Data Science, where I'm building my skills in programming and databases. I like learning by making small projects.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills I'm learning</h2>
+    <ul class="skills">
+      <li>HTML5</li>
+      <li>CSS3</li>
+      <li>JavaScript</li>
+      <li>Node.js</li>
+      <li>Git and GitHub</li>
+      <li>Databases</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <h3>My portfolio website</h3>
+    <p>A one-page site about me that works on phones and laptops. Made with HTML, CSS and JavaScript.</p>
+    <h3>Statistics practice</h3>
+    <p>Exploring data types and basic statistics using everyday examples.</p>
+    <h3>Contact message system (in progress)</h3>
+    <p>A Node.js backend that will save form messages in a database.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact me</h2>
+    <form id="contact-form">
+      <label for="name">Name</label>
+      <input id="name" required>
+      <label for="email">Email</label>
+      <input id="email" type="email" required>
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" required></textarea>
+      <button type="submit">Send message</button>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+
+  <footer>Aditya, 2026</footer>
+
+  <script>
+    // JavaScript: what happens when you click "Send message"
+    document.getElementById("contact-form").addEventListener("submit", function (event) {
+      event.preventDefault(); // stop the page from reloading
+      const name = document.getElementById("name").value;
+      document.getElementById("status").textContent =
+        "Thanks, " + name + ". This is a demo, so your message isn't saved yet.";
+      this.reset(); // clear the form
+    });
+  </script>
+</body>
+</html>
